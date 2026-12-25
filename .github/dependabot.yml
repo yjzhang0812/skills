@@ -1,0 +1,14 @@
+# Dependabot keeps the actions in .github/workflows pinned to current major versions.
+# There is nothing else to update: bin/install.mjs is dependency-free Node and
+# scripts/validate_skills.py is dependency-free python3.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - github_actions
+    commit-message:
+      prefix: "ci"
