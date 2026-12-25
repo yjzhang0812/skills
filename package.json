@@ -1,0 +1,15 @@
+{
+  "name": "yjzhang0812-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent skills, installable with one command",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "yjzhang0812-skills": "bin/install.mjs"
+  },
+  "scripts": {
+    "install-skills": "node bin/install.mjs",
+    "validate": "python3 scripts/validate_skills.py"
+  }
+}

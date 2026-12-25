@@ -1,0 +1,15 @@
+{
+  "name": "yjzhang0812-skills",
+  "displayName": "yjzhang0812 Skills",
+  "description": "Skills written in this repository, installable for Claude Code, Codex, and any agent that reads ~/.agents/skills",
+  "author": {
+    "name": "yjzhang0812",
+    "email": "117802775+yjzhang0812@users.noreply.github.com",
+    "url": "https://github.com/yjzhang0812"
+  },
+  "homepage": "https://github.com/yjzhang0812/skills",
+  "repository": "https://github.com/yjzhang0812/skills",
+  "license": "MIT",
+  "keywords": ["agent-skills", "claude-code", "codex", "plugin-ready"],
+  "skills": ["./skills/skill-scaffold"]
+}

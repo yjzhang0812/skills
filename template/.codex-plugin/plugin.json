@@ -1,0 +1,19 @@
+{
+  "name": "template-skill",
+  "description": "Replace with a short description of the skill.",
+  "author": {
+    "name": "yjzhang0812",
+    "url": "https://github.com/yjzhang0812"
+  },
+  "homepage": "https://github.com/yjzhang0812/skills/tree/main/skills/template-skill",
+  "repository": "https://github.com/yjzhang0812/skills",
+  "license": "MIT",
+  "keywords": ["agent-skills", "plugin-ready"],
+  "skills": "./",
+  "interface": {
+    "displayName": "Template Skill",
+    "shortDescription": "Replace with a short subtitle.",
+    "developerName": "yjzhang0812",
+    "category": "Developer Tools"
+  }
+}

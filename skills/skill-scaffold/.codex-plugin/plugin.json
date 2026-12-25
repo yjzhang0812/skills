@@ -1,0 +1,19 @@
+{
+  "name": "skill-scaffold",
+  "description": "Add, rename, or remove a skill in this repository with its manifests and README kept in step",
+  "author": {
+    "name": "yjzhang0812",
+    "url": "https://github.com/yjzhang0812"
+  },
+  "homepage": "https://github.com/yjzhang0812/skills/tree/main/skills/skill-scaffold",
+  "repository": "https://github.com/yjzhang0812/skills",
+  "license": "MIT",
+  "keywords": ["agent-skills", "skill-authoring", "plugin-ready"],
+  "skills": "./",
+  "interface": {
+    "displayName": "Skill Scaffold",
+    "shortDescription": "New skills, fully registered",
+    "developerName": "yjzhang0812",
+    "category": "Developer Tools"
+  }
+}

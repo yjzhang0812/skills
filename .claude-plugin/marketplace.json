@@ -1,0 +1,91 @@
+{
+  "name": "yjzhang0812-skills",
+  "owner": {
+    "name": "yjzhang0812",
+    "email": "117802775+yjzhang0812@users.noreply.github.com",
+    "url": "https://github.com/yjzhang0812"
+  },
+  "metadata": {
+    "description": "Agent skills written here, plus the upstream skills this setup runs with",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "yjzhang0812-skills",
+      "description": "Skills written in this repository",
+      "source": "./"
+    },
+    {
+      "name": "unslop",
+      "description": "Cuts AI tells from any writing",
+      "source": { "source": "git-subdir", "url": "cursor/plugins", "path": "pstack/skills/unslop" },
+      "skills": ["./"]
+    },
+    {
+      "name": "code-standards",
+      "description": "Maintainability standards for code changes, folded into reviews",
+      "source": { "source": "git-subdir", "url": "Vivswan/skills", "path": "skills/code-standards" },
+      "skills": ["./"]
+    },
+    {
+      "name": "craft-skills-and-memories",
+      "description": "Create and repair skills and memories at their canonical source",
+      "source": { "source": "git-subdir", "url": "Vivswan/skills", "path": "skills/craft-skills-and-memories" },
+      "skills": ["./"]
+    },
+    {
+      "name": "natural-writing",
+      "description": "Prose without AI writing tells",
+      "source": { "source": "git-subdir", "url": "Vivswan/skills", "path": "skills/natural-writing" },
+      "skills": ["./"]
+    },
+    {
+      "name": "never-twice",
+      "description": "Climb a repeated failure to the most durable fix, and remove no guard without a successor",
+      "source": { "source": "git-subdir", "url": "Vivswan/skills", "path": "skills/never-twice" },
+      "skills": ["./"]
+    },
+    {
+      "name": "no-invalid-states",
+      "description": "Invariants out of scattered runtime checks and into the strongest mechanism the language provides",
+      "source": { "source": "git-subdir", "url": "Vivswan/skills", "path": "skills/no-invalid-states" },
+      "skills": ["./"]
+    },
+    {
+      "name": "rubber-duck-review",
+      "description": "Cross-model, read-only second opinion on code changes or a document",
+      "source": { "source": "git-subdir", "url": "Vivswan/skills", "path": "skills/rubber-duck-review" },
+      "skills": ["./"]
+    },
+    {
+      "name": "think-in-trees",
+      "description": "Place a thing in the whole tree before deciding where it belongs",
+      "source": { "source": "git-subdir", "url": "Vivswan/skills", "path": "skills/think-in-trees" },
+      "skills": ["./"]
+    },
+    {
+      "name": "understanding-text",
+      "description": "Text a reader studies to understand or decide: proposals, reports, tutorials, write-ups",
+      "source": { "source": "git-subdir", "url": "Vivswan/skills", "path": "skills/understanding-text" },
+      "skills": ["./"]
+    },
+    {
+      "name": "verify-with-controls",
+      "description": "Controls and evidence before a zero, alarm, success claim, or stillness becomes a conclusion",
+      "source": { "source": "git-subdir", "url": "Vivswan/skills", "path": "skills/verify-with-controls" },
+      "skills": ["./"]
+    },
+    {
+      "name": "working-text",
+      "description": "Working text a colleague scans to get work done, from a README or a comment to a PR or a diagram",
+      "source": { "source": "git-subdir", "url": "Vivswan/skills", "path": "skills/working-text" },
+      "skills": ["./"]
+    },
+    {
+      "name": "writing-loop",
+      "description": "Revision passes over text that already exists, each changing only what it owns",
+      "source": { "source": "git-subdir", "url": "Vivswan/skills", "path": "skills/writing-loop" },
+      "skills": ["./"]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Codex sidecar. Keep display_name identical to the SKILL.md H1 and to
+# .codex-plugin/plugin.json's interface.displayName.
+interface:
+  display_name: "Template Skill"
+  short_description: "Replace with a short subtitle."
+  brand_color: "#2563EB"
