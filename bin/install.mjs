@@ -2,14 +2,16 @@
 // One command installs this catalog and every upstream skill in .claude-plugin/marketplace.json.
 //
 //   npx -y github:yjzhang0812/skills -g            install all of it for your user
-//   npx -y github:yjzhang0812/skills -g -a claude-code
-//                                                  the same copy, plus a Claude Code symlink
+//   npx -y github:yjzhang0812/skills -g -a claude-code universal
+//                                                  the same copy, plus a Claude Code symlink to it
 //   npx -y github:yjzhang0812/skills --only unslop install one entry (repeatable; `self` is this repo)
 //   npx -y github:yjzhang0812/skills --help        print the calls and run nothing
 //
 // Each call is `npx -y skills add <target> <your flags>`. Your flags pass through unchanged, plus
 // `-y` unless you said yes (the CLI's overwrite prompt would stall an unattended run) and
-// `-a universal` unless you named agents (without it the CLI installs to every agent it knows).
+// `-a universal` unless your agents already cover it (without `universal` the named agents each get
+// their own copy instead of a symlink to the one under ~/.agents/skills, and with no `-a` at all the
+// CLI installs to every agent it knows).
 // A failed call does not stop the next one: the run ends with the failures listed, exit 1.
 //
 // Node only, no dependencies: it runs before anything is installed.
@@ -59,11 +61,27 @@ function upstreamSkills() {
   return upstream;
 }
 
-/** The flags every call carries. */
+/** What a repeatable option was given: every argument after each occurrence, up to the next flag. */
+function flagValues(flags, names) {
+  const values = [];
+  for (let i = 0; i < flags.length; i++) {
+    if (!names.includes(flags[i])) continue;
+    while (i + 1 < flags.length && flags[i + 1] !== "" && !flags[i + 1].startsWith("-")) values.push(flags[++i]);
+  }
+  return values;
+}
+
+/**
+ * The flags every call carries: yours, then `-y` unless you said yes, then `-a universal` unless
+ * your agents already cover it. `universal` is the ~/.agents/skills copy every other agent's
+ * symlink points at; naming an agent without it gives that agent a copy of its own instead.
+ */
 function callFlags(flags) {
   const call = [...flags];
   if (!flags.some((flag) => YES_FLAGS.includes(flag))) call.push("-y");
-  if (!flags.some((flag) => AGENT_FLAGS.includes(flag) || flag === "--all")) call.push("-a", "universal");
+  const agents = flagValues(flags, AGENT_FLAGS);
+  const covered = flags.includes("--all") || agents.includes("universal") || agents.includes("*");
+  if (!covered) call.push("-a", "universal");
   return call;
 }
 

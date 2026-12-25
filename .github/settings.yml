@@ -1,0 +1,126 @@
+# Repository settings as code.
+#
+# This file is declarative only. It is applied by the Settings GitHub App
+# (https://github.com/apps/settings) if you install it on this repository; without the app it
+# documents the intended state and nothing enforces it. The settings below were applied once
+# through the GitHub API, so the file and the repository agree as of the commit that added it.
+#
+# After changing this file, either let the app apply it, or re-apply by hand in
+# Settings > General, Settings > Rules, and Issues > Labels.
+
+repository:
+  description: Agent skills for Claude Code, Codex, and any agent that reads ~/.agents/skills - installable with one command
+  homepage: ""
+  private: false
+  default_branch: main
+
+  has_issues: true
+  has_projects: false
+  has_wiki: false
+  has_discussions: false
+
+  # Squash only: one commit per pull request, and the branch goes away after.
+  allow_squash_merge: true
+  allow_merge_commit: false
+  allow_rebase_merge: false
+  allow_auto_merge: true
+  delete_branch_on_merge: true
+  allow_update_branch: true
+  squash_merge_commit_title: PR_TITLE
+  squash_merge_commit_message: BLANK
+
+  security_and_analysis:
+    secret_scanning:
+      status: enabled
+    secret_scanning_push_protection:
+      status: enabled
+  enable_vulnerability_alerts: true
+  enable_automated_security_fixes: true
+
+  topics: agent-skills,agents,ai,ai-agents,claude-code,claude-code-plugin,codex,llm,plugins,skills
+
+labels:
+  _undeclared: delete
+  entries:
+    - name: bug
+      color: d73a4a
+      description: Something isn't working
+    - name: dependencies
+      color: 0366d6
+      description: Dependency updates
+    - name: documentation
+      color: 0075ca
+      description: README, CONTRIBUTING, and other pages
+    - name: enhancement
+      color: a2eeef
+      description: New feature or request
+    - name: github_actions
+      color: "000000"
+      description: Pull requests that update GitHub Actions code
+    - name: merge-when-green
+      color: 0e8a16
+      description: "Approved: merge once every gate is green"
+    - name: parked
+      color: c2e0c6
+      description: Ready and mergeable, kept open on purpose; do not merge
+    - name: skill
+      color: "5319e7"
+      description: A skill in skills/, or the template it comes from
+    - name: upstream
+      color: fbca04
+      description: An upstream entry in .claude-plugin/marketplace.json
+
+rulesets:
+  _undeclared: delete
+  entries:
+    # The everyday gate on main. A repository admin can bypass it, so an urgent direct push is
+    # still possible; everything the bypass does not cover sits in the non-bypassable ruleset.
+    - name: main
+      target: branch
+      enforcement: active
+      conditions:
+        ref_name:
+          include:
+            - ~DEFAULT_BRANCH
+          exclude: []
+      rules:
+        - type: deletion
+        - type: non_fast_forward
+        - type: required_linear_history
+        - type: pull_request
+          parameters:
+            allowed_merge_methods:
+              - squash
+            dismiss_stale_reviews_on_push: false
+            require_code_owner_review: false
+            require_last_push_approval: false
+            required_approving_review_count: 0
+            required_review_thread_resolution: true
+        - type: required_status_checks
+          parameters:
+            do_not_enforce_on_create: true
+            strict_required_status_checks_policy: false
+            required_status_checks:
+              # The aggregate job in ci.yml. Add a job to CI and it gates merges through
+              # all-green, with no ruleset edit needed.
+              - context: all-green
+                integration_id: 15368
+      bypass_actors:
+        - actor_id: 5
+          actor_type: RepositoryRole
+          bypass_mode: always
+
+    # What nobody bypasses, the owner included: main cannot be deleted, and its history stays
+    # linear.
+    - name: non-bypassable
+      target: branch
+      enforcement: active
+      conditions:
+        ref_name:
+          include:
+            - ~DEFAULT_BRANCH
+          exclude: []
+      rules:
+        - type: deletion
+        - type: required_linear_history
+      bypass_actors: []

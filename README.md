@@ -15,15 +15,20 @@ Claude Code:
 
 ```bash
 npx -y github:yjzhang0812/skills -g
-npx -y github:yjzhang0812/skills -g -a claude-code
+npx -y github:yjzhang0812/skills -g -a claude-code universal
 ```
+
+`universal` is that one `~/.agents/skills` directory: a named agent gets a symlink into it rather
+than a copy of its own, so `-a claude-code universal` leaves one copy on disk with Claude Code
+pointing at it. Leave `universal` out of an agent list and the installer adds it back, so the second
+line spells out what runs either way.
 
 Each call underneath is `npx -y skills add <target> <your flags>`, unattended, so nothing prompts
 and an existing copy is overwritten. Your flags pass through to every call: `-g` for your user
 instead of the current project, `-a <agents>` for the agents that get a symlink, `--copy` to copy
 instead of symlinking. Two flags are added unless you set them yourself: `-y`, because the CLI's
-overwrite prompt would stall an unattended run, and `-a universal`, because without it the CLI
-installs to every agent it has heard of.
+overwrite prompt would stall an unattended run, and `-a universal`, because without an agent list
+the CLI installs to every agent it has heard of.
 
 One entry at a time, with `--only` (repeatable; `self` means the skills written here):
 

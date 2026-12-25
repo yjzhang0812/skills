@@ -25,3 +25,20 @@ jobs:
           node-version: "22"
       - name: Print the install calls without running them
         run: node bin/install.mjs --help
+
+  all-green:
+    # The one check the main ruleset requires. Add a job above and list it in `needs`; the gate
+    # follows without a ruleset edit. `always()` makes it run even when a dependency fails, so a
+    # failure shows here as a failure rather than as a skipped, never-reported check.
+    name: all-green
+    if: always()
+    needs: [validate]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job succeeded
+        run: |
+          if [ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = "true" ]; then
+            echo "a required job did not pass"
+            exit 1
+          fi
+          echo "all green"
